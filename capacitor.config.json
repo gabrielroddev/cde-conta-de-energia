@@ -1,0 +1,7 @@
+{
+  "appId": "br.com.cde.energia",
+  "appName": "CDE",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#F4F7FC" }
+}
