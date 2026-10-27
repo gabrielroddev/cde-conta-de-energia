@@ -1,4 +1,5 @@
 import { defaultAccount, priceConsumption, validDate, daysBetween } from './billing.js';
+import { BILL_FLAGS } from './bill-flags.js';
 import { formatNumber, parseDecimal, parseReading } from './numbers.js';
 import { applianceEstimate, applianceComparison } from './appliances.js';
 import { pendingReadingReviews } from './reading-review.js';
@@ -44,6 +45,7 @@ export function syncBillMeter(data) {
   else if(data.meter?.sourceBillId)data.meter=null;
 }
 export function validateBill(data,bill) {
+  if(bill.flag!=null&&!BILL_FLAGS.some(([id])=>id===bill.flag))return 'Escolha uma bandeira da lista ou deixe como não informada.';
   if(!Number.isFinite(bill.amount)||bill.amount<0||!Number.isFinite(bill.kwh)||bill.kwh<0)return 'Confira o valor da fatura e o consumo.';
   if(!/^\d{4}-\d{2}$/.test(bill.month)||!bill.due||!validDate(bill.due))return 'Informe o mês e o vencimento da fatura.';
   if(data.bills.some(b=>b.month===bill.month&&b.id!==bill.id))return 'Já existe uma fatura para esse mês. Edite o registro no histórico.';

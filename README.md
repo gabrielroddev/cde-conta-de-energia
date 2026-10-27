@@ -1,10 +1,10 @@
-# CDE · Conta de Energia — 0.4
+# CDE · Conta de Energia — 0.4.1
 
 Aplicativo Android de acompanhamento de energia. Esta é uma versão de teste, com dados salvos no aparelho e sem login.
 
 ## Instalar
 
-Abra `CDE-0.4-teste.apk` no Android. O pacote é assinado para testes e não é uma versão publicada na Play Store. Ao atualizar uma instalação anterior com a mesma assinatura, use a opção de atualização para manter seus cadastros. Desinstalar o aplicativo ou limpar seu armazenamento remove os dados locais.
+Abra `CDE-0.4.1-teste.apk` no Android. O pacote é assinado para testes e não é uma versão publicada na Play Store. Ao atualizar uma instalação anterior com a mesma assinatura, use a opção de atualização para manter seus cadastros. Desinstalar o aplicativo ou limpar seu armazenamento remove os dados locais.
 
 ## Primeiro acesso
 
@@ -22,6 +22,11 @@ Em Cadastro → Fatura de energia, escolha câmera, galeria ou digitação manua
 - Mês de referência, valor e vencimento.
 - Consumo faturado, leitura anterior e leitura atual na fatura.
 - Data da leitura anterior, data da leitura atual e data da próxima leitura.
+- Bandeira desta fatura: Verde, Amarela, Vermelha 1, Vermelha 2, Não informada ou Mais de uma bandeira no ciclo.
+
+A bandeira fica salva nos detalhes da fatura e pode ser editada. O cadastro mostra seu adicional oficial por kWh, mantendo cinco casas decimais (amarela: R$ 0,01885/kWh = R$ 1,885/100 kWh). O adicional é proporcional ao consumo, antes de tributos e benefícios; não é uma cobrança fixa por conta. A seleção não altera o total digitado nem o consumo registrado, e não é somada novamente ao valor da conta. Faturas antigas sem esse campo continuam como **Não informada**. Se houve mais de uma bandeira, selecione a opção correspondente e confira os períodos discriminados na conta.
+
+A escolha descreve a conta já emitida. Para a próxima previsão, use **Configurar minha conta → bandeiras dos meses do ciclo**. Assim, uma conta antiga não troca as hipóteses dos meses futuros. Valores de bandeira reconferidos na [ANEEL em 27/10/2026](https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias). A bandeira excepcional de escassez hídrica não é uma opção atual: seu valor histórico era R$ 14,20/100 kWh, conforme a [publicação oficial da Agrese/ANEEL](https://agrese.se.gov.br/aneel-tire-suas-duvidas-sobre-a-bandeira-escassez-hidrica/), e não R$ 9,49. Não é aplicada às novas faturas.
 
 Dinheiro usa centavos com vírgula e milhares com ponto: **1.234,56**. Digitar **1234,5** formata para **1.234,50** ao sair do campo. Mais de dois dígitos de centavos é rejeitado.
 
@@ -125,7 +130,7 @@ Abra `android` no Android Studio ou configure `android/local.properties` com o S
 
 APK gerado em `android/app/build/outputs/apk/debug/app-debug.apk`. Para prévia no navegador: `npm run dev`. Câmera, galeria com OCR e notificações são nativas e só operam no APK; a prévia web permite testar os cadastros, tutorial, temas e cálculos.
 
-Validação da versão 0.4: **69 testes automatizados aprovados**, incluindo o exemplo 312/344,28 kWh, formatos brasileiros, edição/exclusão, datas e fusos, quatro modos de aparelhos, migração com confirmação, regras de benefícios, tarifas/vigências, alocação mensal, tributos, cobranças, OCR e alertas. Cadastro do medidor, interpretação numérica, edição de leitura, etiqueta anual, medição por conjunto, configuração e composição foram conferidos na prévia em tamanho de celular. O caso histórico de **R$ 299,39** foi validado como referência, sem repetir benefício bruto/líquido em ciclos futuros. APK compilado e conferido com os arquivos web. Ainda é necessário testar permissões, câmera, OCR e entrega das notificações em um Android físico.
+Validação da versão 0.4.1: **75 testes automatizados aprovados**, incluindo seleção e reabertura das bandeiras, precisão dos adicionais, vigência histórica e preservação do total e da previsão; além do exemplo 312/344,28 kWh, formatos brasileiros, edição/exclusão, datas e fusos, quatro modos de aparelhos, migração com confirmação, regras de benefícios, tarifas/vigências, alocação mensal, tributos, cobranças, OCR e alertas. O caso histórico de **R$ 299,39** foi validado como referência, sem repetir benefício bruto/líquido em ciclos futuros. Ainda é necessário testar permissões, câmera, OCR e entrega das notificações em um Android físico.
 
 ## Referências e licenças
 

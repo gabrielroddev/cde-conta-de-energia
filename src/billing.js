@@ -8,7 +8,7 @@ export const SOURCES = {
   social: { url:'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/lei/l12212.htm', effective:'2025-07-05', label:'Tarifa Social · Lei 12.212, alterada pela Lei 15.235/2025' },
   discount: { url:'https://www.planalto.gov.br/ccivil_03/leis/2002/l10438compilada.htm', effective:'2026-01-01', label:'Desconto Social · Lei 10.438, com alterações de 2025' },
   tariffs: { url:'https://dadosabertos.aneel.gov.br/dataset/tarifas-distribuidoras-energia-eletrica', label:'ANEEL · tarifas homologadas das distribuidoras', resource:'fcf2906c-7c32-4b9b-a637-054e7a5234f4' },
-  flags: { url:'https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias', effective:'2024-04-01', label:'ANEEL · adicionais de bandeira (REH 3.306/2024)', resource:'5879ca80-b3bd-45b1-a135-d9b77c1d5b36' },
+  flags: { url:'https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias', effective:'2024-04-01', checkedAt:'2026-10-27', label:'ANEEL · adicionais de bandeira (REH 3.306/2024)', resource:'5879ca80-b3bd-45b1-a135-d9b77c1d5b36' },
   distributor: {url:'https://pi.equatorialenergia.com.br/institucional/tarifa-social-de-baixa-renda/',label:'Equatorial · Tarifa Social e cobranças não isentas',checkedAt:'2026-10-24'},
   allocation: {url:'https://www2.aneel.gov.br/cedoc/ren20211000.pdf',label:'ANEEL · REN 1.000/2021 · faturamento e bandeiras',checkedAt:'2026-10-24'},
   flagRules: { url:'https://www.gov.br/aneel/pt-br/assuntos/tarifas/bandeiras-tarifarias/faq-bandeiras-tarifarias', label:'ANEEL · tributos e Tarifa Social nas bandeiras' },
@@ -143,7 +143,7 @@ export function priceConsumption(kwh,account,meter,{through,readings=[]}={}) {
     if(allocation.months.length>1&&allocation.approximate)warn('Sem leitura na mudança de mês: distribuição proporcional aos dias entre leituras, por aproximação.');
     else if(allocation.months.length>1)warn('Consumo separado por mês usando as leituras intermediárias disponíveis.');
     if(social&&colors.size>1)warn('A franquia do benefício foi distribuída proporcionalmente ao consumo de cada mês, por aproximação.');
-    if(dates.some(d=>d>catalog.checkedAt))warn(`Adicionais de bandeira verificados em ${catalog.checkedAt}; podem mudar após essa data.`);
+    if(dates.some(d=>d>SOURCES.flags.checkedAt))warn(`Adicionais de bandeira verificados em ${SOURCES.flags.checkedAt}; podem mudar após essa data.`);
   }
   if(includesTax==='yes'&&parts.flag>0){need('A tarifa inclui tributos, mas a bandeira adicionada pode ter tributos próprios. Confira a fatura.');}
   if(parts.lighting===null||!Number.isFinite(parts.lighting)){parts.lighting=null;need('Informe a iluminação pública, inclusive zero se constar isenção.');}
