@@ -1,10 +1,16 @@
-# CDE · Conta de Energia — 0.4.2
+# CDE · Conta de Energia — 0.4.3
 
 Aplicativo Android de acompanhamento de energia. Esta é uma versão de teste, com dados salvos no aparelho e sem login.
 
 ## Instalar
 
-Abra `CDE-0.4.2-teste.apk` no Android. O pacote é assinado para testes e não é uma versão publicada na Play Store. Ao atualizar uma instalação anterior com a mesma assinatura, use a opção de atualização para manter seus cadastros. Desinstalar o aplicativo ou limpar seu armazenamento remove os dados locais.
+Abra `CDE-0.4.3-teste.apk` no Android. O pacote é assinado para testes e não é uma versão publicada na Play Store. Ao atualizar uma instalação anterior com a mesma assinatura, use a opção de atualização para manter seus cadastros. Desinstalar o aplicativo ou limpar seu armazenamento remove os dados locais.
+
+## Navegação e cadastro rápido
+
+A barra inferior tem **Home, Histórico, Cadastrar, Medidor e Perfil**. A Home reúne somente a fatura atual e a previsão. O gráfico mensal fica no Histórico. A aba **Medidor** reúne o registro de leituras, o valor acumulado, as datas e a edição do ciclo.
+
+O botão **+ Cadastrar**, circular e destacado na barra inferior, abre opções flutuantes para fatura, leitura, aparelho e medidor. **Meus cadastros** mantém o acesso aos registros e à edição. O menu fecha pelo botão de fechar, toque fora, Escape ou voltar do Android. Os formulários e os dados existentes são preservados.
 
 ## Primeiro acesso
 
@@ -40,7 +46,7 @@ O reconhecimento da foto sugere os campos quando encontra rótulos conhecidos. C
 
 ## Próxima fatura
 
-No Início, toque em **Calcular com leitura atual** e informe a numeração do medidor e a data. Uma animação precede o resultado. Sem ciclo cadastrado, informe a leitura e a data da última fatura, a leitura/data atual e a próxima data de medição. Em Histórico → Leituras, edite ou exclua uma leitura para recalcular a previsão. Uma leitura menor exige conferência; não gera consumo negativo.
+Na aba **Medidor**, toque em **Registrar leitura** e escolha câmera, galeria ou digitação para informar a numeração do visor e a data. Uma animação precede o resultado. Sem ciclo cadastrado, informe a leitura e a data da última fatura, a leitura/data atual e a próxima data de medição. Em Histórico → Leituras, edite ou exclua uma leitura para recalcular a previsão. Uma leitura menor exige conferência; não gera consumo negativo.
 
 O medidor é a base principal: **(leitura atual − leitura inicial) ÷ dias decorridos × dias do ciclo**. Os aparelhos são uma comparação complementar e não são somados ao consumo do medidor. Sem leitura, a previsão principal mostra **Dados insuficientes**. Datas civis são calculadas sem interferência de horário ou fuso. Leituras já estão em kWh e não são divididas por 1.000. O painel separa consumo medido, média diária, restante previsto, total do ciclo e data da leitura usada.
 
@@ -61,7 +67,7 @@ O cadastro antigo de ar-condicionado com **5,59 W** é sinalizado para revisão:
 
 ## Configurar minha conta
 
-Abra **Perfil → Configurar minha conta**, também disponível no Início, e escolha **Enviar foto da fatura** ou **Preencher manualmente**. Os detalhes de benefício, tributos e itens adicionais ficam em seções recolhidas.
+Abra **Perfil → Configurar minha conta**, também disponível na Home, e escolha **Enviar foto da fatura** ou **Preencher manualmente**. Os detalhes de benefício, tributos e itens adicionais ficam em seções recolhidas.
 
 - Selecione apenas um benefício já aplicado na fatura: sem benefício; Baixa renda/Tarifa Social; BPC/Tarifa Social; Desconto Social; ou não sei. O app não concede nem aprova benefícios.
 - Use a tabela ANEEL da distribuidora/estado ou informe a tarifa residencial, sua fonte e vigência pela fatura. Indique se já inclui tributos e bandeira. Tarifas por kWh aceitam ponto ou vírgula decimal, sem milhares, e preservam as casas informadas (por exemplo, **1,157477**). Informe também o estado da unidade.
@@ -85,7 +91,7 @@ Antes dos tributos:
 
 Tributos e bandeiras já incluídos na tarifa não são somados novamente. Uma tarifa já reduzida por benefício não recebe outro desconto; é necessário conferir a tarifa normal antes de calcular. Uma tarifa com tributos/bandeira não é usada como tarifa líquida para aplicar benefício: o app pede uma base adequada. Tributos em reais ficam vinculados ao ciclo. Não há isenção automática de iluminação, tributos ou outras cobranças.
 
-Ao salvar uma leitura, a tela **Leitura salva** mostra **Valor até esta leitura** em reais e os kWh já consumidos; abaixo fica a previsão até a próxima medição. O mesmo valor acumulado aparece no cartão **Seu medidor**. **Ver cálculo até a leitura** abre a composição referente somente ao consumo já medido. Editar ou excluir leituras recalcula os valores. Iluminação, tributos em reais e outros itens cadastrados para o ciclo entram por inteiro, conforme indicado, e não são cobrados novamente a cada registro.
+Ao salvar uma leitura, a tela **Leitura salva** mostra **Valor até esta leitura** em reais e os kWh já consumidos; abaixo fica a previsão até a próxima medição. O mesmo valor acumulado aparece na aba **Medidor**. **Ver cálculo até a leitura** abre a composição referente somente ao consumo já medido. Editar ou excluir leituras recalcula os valores. Iluminação, tributos em reais e outros itens cadastrados para o ciclo entram por inteiro, conforme indicado, e não são cobrados novamente a cada registro.
 
 Dados monetários incompletos geram **Estimativa parcial**: o subtotal conhecido fica visível, com as pendências no detalhamento e acesso direto para completar a conta. Tanto o valor acumulado quanto a previsão usam essa identificação. Sem tarifa válida ou sem leitura, nenhum valor é inventado: aparece um atalho para informar a tarifa, sem substituir a ausência por R$ 0,00. Alertas de fatura alta continuam exigindo composição completa. O total da última fatura dividido pelo consumo não é usado como tarifa. As cobranças adicionais à tarifa são explicadas pela [ANEEL](https://www.gov.br/aneel/pt-br/assuntos/tarifas/entenda-a-tarifa/custo-da-energia-que-chega-aos-consumidores), consultada em 13/11/2026; esta atualização não altera o catálogo nem as regras dos benefícios.
 
@@ -132,7 +138,7 @@ Abra `android` no Android Studio ou configure `android/local.properties` com o S
 
 APK gerado em `android/app/build/outputs/apk/debug/app-debug.apk`. Para prévia no navegador: `npm run dev`. Câmera, galeria com OCR e notificações são nativas e só operam no APK; a prévia web permite testar os cadastros, tutorial, temas e cálculos.
 
-Validação da versão 0.4.2: **83 testes automatizados aprovados**, incluindo valor acumulado versus projetado, subtotal parcial com pendências, falta de tarifa, zero calculado, crédito, atualização de leituras e preservação dos benefícios e encargos; além dos testes de bandeiras, precisão, vigência, preservação dos dados, exemplo 312/344,28 kWh, formatos brasileiros, aparelhos, migração, OCR e alertas. O caso histórico de **R$ 299,39** foi validado como referência, sem repetir benefício bruto/líquido em ciclos futuros. Ainda é necessário testar permissões, câmera, OCR e entrega das notificações em um Android físico.
+Validação da versão 0.4.3: navegação com cinco opções, menu flutuante e fluxo de leitura conferidos na prévia web. **83 testes automatizados aprovados**, incluindo valor acumulado versus projetado, subtotal parcial com pendências, falta de tarifa, zero calculado, crédito, atualização de leituras e preservação dos benefícios e encargos; além dos testes de bandeiras, precisão, vigência, preservação dos dados, exemplo 312/344,28 kWh, formatos brasileiros, aparelhos, migração, OCR e alertas. O caso histórico de **R$ 299,39** foi validado como referência, sem repetir benefício bruto/líquido em ciclos futuros. Ainda é necessário testar permissões, câmera, OCR e entrega das notificações em um Android físico.
 
 ## Referências e licenças
 

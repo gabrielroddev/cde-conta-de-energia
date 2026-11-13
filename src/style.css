@@ -17,3 +17,44 @@
 [hidden]{display:none!important}.account-details{margin:18px 0;font-size:12px}.account-details summary{cursor:pointer;font-weight:750;color:var(--blue);padding:7px 0}.account-details p{margin:10px 0}.account-details .details-list{overflow-wrap:anywhere}.account-updated{margin-bottom:18px}.account-item{padding:17px 0;border-bottom:1px solid var(--line);margin-bottom:16px}.account-item .text-button{margin-top:10px}.tariff-reference{background:var(--soft);padding:13px;border-radius:10px;font-size:11px;font-weight:400;line-height:1.7;overflow-wrap:anywhere}.tariff-reference strong{color:var(--blue)}.tariff-reference p+p{margin-top:5px}.account-taxes,.account-manual,.account-flags{gap:16px}.account-tax-amount{margin-top:14px}.bill-composition{margin-top:19px}.bill-composition .metric-detail{align-items:center}.composition-total{color:var(--blue);font-weight:800}.billing-pending{margin:17px 0}.billing-pending .details-list{margin:8px 0 0;padding-left:16px}.account-item .form-grid{font-size:11px}.account-details a{color:var(--blue)}.metric-detail strong{overflow-wrap:anywhere;min-width:0}.account-item .form-grid>.field{min-width:0}
 
 .number-interpretation{color:var(--blue)!important;line-height:1.6;font-weight:650!important}.review-banner{margin-bottom:20px}.review-banner p{margin:8px 0}.forecast-metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.forecast-metrics span{display:block;font-size:10px;color:var(--muted)}.forecast-metrics strong{font-size:12px;display:block;margin-top:5px;overflow-wrap:anywhere}.appliance-row .grow small{font-size:10px}.appliance-row .cost{white-space:normal;max-width:35%;overflow-wrap:anywhere}.account-item-validity{margin-top:12px}.account-item-validity[hidden]{display:none}
+
+/* Quick registration keeps the existing forms one tap away. */
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));width:min(500px,calc(100% - 32px))}
+.nav-item{min-width:0}
+.home-overview,.meter-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.home-overview>*{min-width:0}
+.bill-consumption{font-size:13px;margin-bottom:19px;color:#e0eaff}
+.history-chart{margin-bottom:24px}.history-chart .chart-svg{max-width:650px;display:block;margin:auto}
+.meter-readings{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.meter-readings span,.meter-readings small{display:block;font-size:11px;color:var(--muted)}
+.meter-readings strong{display:block;font-size:20px;overflow-wrap:anywhere;margin:6px 0}
+.meter-readings strong small{display:inline;font-size:11px;font-weight:600}
+.meter-actions{display:grid;gap:10px;margin-top:20px}.meter-actions p{text-align:center;font-size:11px}
+@media(max-width:700px){.bottom-nav{width:100%}.home-overview,.meter-layout{grid-template-columns:1fr;gap:17px}.nav-item{padding-left:1px;padding-right:1px;font-size:9px}.history-chart{margin-bottom:19px}}
+.nav-register{position:relative;color:var(--blue);padding-top:0;gap:3px}
+.register-fab{display:grid;place-items:center;flex-shrink:0;width:60px;height:60px;margin-top:-25px;border-radius:50%;background:#2363eb;color:#fff;border:4px solid var(--surface);box-shadow:0 7px 18px #2363eb45;transition:transform .18s,box-shadow .18s}
+.nav-register .register-fab .icon{width:29px;height:29px;stroke-width:2.5}
+.nav-register:hover .register-fab{transform:translateY(-3px);box-shadow:0 10px 22px #2363eb55}
+.nav-register:active .register-fab{transform:scale(.94)}
+.nav-register:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.registration-overlay{align-items:flex-end;padding:20px 20px 122px;background:#07152f80;backdrop-filter:blur(3px)}
+.registration-menu{max-width:340px;max-height:calc(100dvh - 154px);padding:0;background:transparent;border-radius:0;box-shadow:none;overflow:auto;overscroll-behavior:contain}
+.registration-menu .modal-head{margin-bottom:17px;gap:12px;padding:0 2px}
+.registration-menu .modal-head h2{font-size:20px;color:#fff;letter-spacing:-.5px}
+.registration-menu .modal-head .icon-btn{background:#ffffff24;color:#fff;flex-shrink:0}
+.registration-options{display:flex;flex-direction:column;gap:10px}
+.registration-option{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:14px 16px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:19px;box-shadow:0 6px 18px #07152f18;animation:registration-enter .22s ease both;animation-delay:calc(var(--option-index)*35ms)}
+.registration-option-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:var(--soft);color:var(--blue);flex-shrink:0}
+.registration-option-icon .icon{width:21px;height:21px}
+.registration-option strong{display:block;font-size:14px;font-weight:800}
+.registration-option small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.registration-option>.icon{margin-left:auto;width:17px;height:17px;color:var(--muted);flex-shrink:0}
+.registration-option:hover{background:var(--soft)}
+.registration-option:focus-visible,.registration-manage:focus-visible{outline:3px solid #91b7ff;outline-offset:-3px}
+.registration-manage{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;width:100%;margin-top:9px;background:transparent;color:#fff;font-size:12px;font-weight:750;border-radius:12px}
+.registration-manage .icon{width:16px;height:16px}
+@keyframes registration-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.registration-overlay{padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}.registration-menu{max-height:calc(100dvh - 132px - max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px)))}.nav-register{padding-top:0}.register-fab{margin-top:-22px}}
+@media(prefers-reduced-motion:reduce){.registration-option{animation:none}.register-fab{transition:none}}
+
+.meter-entry{margin:0 0 20px}
