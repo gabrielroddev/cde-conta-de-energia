@@ -1,5 +1,6 @@
 import { defaultAccount, priceConsumption, validDate, daysBetween } from './billing.js';
 import { BILL_FLAGS } from './bill-flags.js';
+import { monetaryEstimate } from './estimate.js';
 import { formatNumber, parseDecimal, parseReading } from './numbers.js';
 import { applianceEstimate, applianceComparison } from './appliances.js';
 import { pendingReadingReviews } from './reading-review.js';
@@ -84,7 +85,7 @@ export function forecast(data) {
   const pricing=priceConsumption(kwh,data.settings.account,meter,{readings});
   const toDatePricing=priceConsumption(used,data.settings.account,meter,{through:latest?.date,readings});
   const comparison=applianceComparison(data.appliances,cycleDays>0?cycleDays:30);
-  return {cycleDays,daily,dailyAppliances:comparison.kwh===null?null:comparison.kwh/comparison.days,comparison,measuredDaily:daily,remaining,remainingKwh,elapsed,used,kwh,pricing,amount:pricing.complete?pricing.total:null,toDate:toDatePricing.complete?toDatePricing.total:null,source:measured?'Média das leituras do medidor':'Dados insuficientes',reasons,measured,lastDate:latest?.date,stale:!!meter&&isoToday()>meter.end};
+  return {cycleDays,daily,dailyAppliances:comparison.kwh===null?null:comparison.kwh/comparison.days,comparison,measuredDaily:daily,remaining,remainingKwh,elapsed,used,kwh,pricing,toDatePricing,estimate:monetaryEstimate(pricing),toDateEstimate:monetaryEstimate(toDatePricing),amount:pricing.complete?pricing.total:null,toDate:toDatePricing.complete?toDatePricing.total:null,source:measured?'Média das leituras do medidor':'Dados insuficientes',reasons,measured,lastDate:latest?.date,stale:!!meter&&isoToday()>meter.end};
 }
 export function highBillAlert(data) {
   const b=latestBill(data),f=forecast(data);

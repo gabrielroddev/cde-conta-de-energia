@@ -1,10 +1,10 @@
-# CDE · Conta de Energia — 0.4.1
+# CDE · Conta de Energia — 0.4.2
 
 Aplicativo Android de acompanhamento de energia. Esta é uma versão de teste, com dados salvos no aparelho e sem login.
 
 ## Instalar
 
-Abra `CDE-0.4.1-teste.apk` no Android. O pacote é assinado para testes e não é uma versão publicada na Play Store. Ao atualizar uma instalação anterior com a mesma assinatura, use a opção de atualização para manter seus cadastros. Desinstalar o aplicativo ou limpar seu armazenamento remove os dados locais.
+Abra `CDE-0.4.2-teste.apk` no Android. O pacote é assinado para testes e não é uma versão publicada na Play Store. Ao atualizar uma instalação anterior com a mesma assinatura, use a opção de atualização para manter seus cadastros. Desinstalar o aplicativo ou limpar seu armazenamento remove os dados locais.
 
 ## Primeiro acesso
 
@@ -85,7 +85,9 @@ Antes dos tributos:
 
 Tributos e bandeiras já incluídos na tarifa não são somados novamente. Uma tarifa já reduzida por benefício não recebe outro desconto; é necessário conferir a tarifa normal antes de calcular. Uma tarifa com tributos/bandeira não é usada como tarifa líquida para aplicar benefício: o app pede uma base adequada. Tributos em reais ficam vinculados ao ciclo. Não há isenção automática de iluminação, tributos ou outras cobranças.
 
-Dados monetários ausentes geram **Estimativa parcial**, com subtotal conhecido e pendências no detalhamento. O painel mantém a projeção em kWh e pede configuração para estimar o valor, sem apresentar zero como conta prevista. O total da última fatura dividido pelo consumo deixou de ser usado como tarifa. O valor para energia medida até a última leitura usa apenas os dias até essa leitura, mais as cobranças do ciclo indicadas na tela.
+Ao salvar uma leitura, a tela **Leitura salva** mostra **Valor até esta leitura** em reais e os kWh já consumidos; abaixo fica a previsão até a próxima medição. O mesmo valor acumulado aparece no cartão **Seu medidor**. **Ver cálculo até a leitura** abre a composição referente somente ao consumo já medido. Editar ou excluir leituras recalcula os valores. Iluminação, tributos em reais e outros itens cadastrados para o ciclo entram por inteiro, conforme indicado, e não são cobrados novamente a cada registro.
+
+Dados monetários incompletos geram **Estimativa parcial**: o subtotal conhecido fica visível, com as pendências no detalhamento e acesso direto para completar a conta. Tanto o valor acumulado quanto a previsão usam essa identificação. Sem tarifa válida ou sem leitura, nenhum valor é inventado: aparece um atalho para informar a tarifa, sem substituir a ausência por R$ 0,00. Alertas de fatura alta continuam exigindo composição completa. O total da última fatura dividido pelo consumo não é usado como tarifa. As cobranças adicionais à tarifa são explicadas pela [ANEEL](https://www.gov.br/aneel/pt-br/assuntos/tarifas/entenda-a-tarifa/custo-da-energia-que-chega-aos-consumidores), consultada em 13/11/2026; esta atualização não altera o catálogo nem as regras dos benefícios.
 
 O intervalo é `[início, próxima medição)`. A franquia mensal do benefício não reinicia a cada mês de calendário dentro do mesmo ciclo. Não foi confirmada, nas fontes oficiais acessíveis consultadas, uma fórmula específica de proporcionalidade para ciclos diferentes de 30 dias: nesses ciclos, a previsão monetária fica parcial até informar **franquia confirmada e sua fonte para aquele ciclo**, em Tarifas e franquia do benefício. Não se inventa proporcionalidade. Mudanças de tarifa ou bandeira usam os intervalos das leituras disponíveis; lacunas são distribuídas por dia e identificadas como aproximação. A previsão usa fórmulas e OCR local e não substitui a fatura emitida.
 
@@ -130,7 +132,7 @@ Abra `android` no Android Studio ou configure `android/local.properties` com o S
 
 APK gerado em `android/app/build/outputs/apk/debug/app-debug.apk`. Para prévia no navegador: `npm run dev`. Câmera, galeria com OCR e notificações são nativas e só operam no APK; a prévia web permite testar os cadastros, tutorial, temas e cálculos.
 
-Validação da versão 0.4.1: **75 testes automatizados aprovados**, incluindo seleção e reabertura das bandeiras, precisão dos adicionais, vigência histórica e preservação do total e da previsão; além do exemplo 312/344,28 kWh, formatos brasileiros, edição/exclusão, datas e fusos, quatro modos de aparelhos, migração com confirmação, regras de benefícios, tarifas/vigências, alocação mensal, tributos, cobranças, OCR e alertas. O caso histórico de **R$ 299,39** foi validado como referência, sem repetir benefício bruto/líquido em ciclos futuros. Ainda é necessário testar permissões, câmera, OCR e entrega das notificações em um Android físico.
+Validação da versão 0.4.2: **83 testes automatizados aprovados**, incluindo valor acumulado versus projetado, subtotal parcial com pendências, falta de tarifa, zero calculado, crédito, atualização de leituras e preservação dos benefícios e encargos; além dos testes de bandeiras, precisão, vigência, preservação dos dados, exemplo 312/344,28 kWh, formatos brasileiros, aparelhos, migração, OCR e alertas. O caso histórico de **R$ 299,39** foi validado como referência, sem repetir benefício bruto/líquido em ciclos futuros. Ainda é necessário testar permissões, câmera, OCR e entrega das notificações em um Android físico.
 
 ## Referências e licenças
 
